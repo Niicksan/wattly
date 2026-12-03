@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import fs from 'fs/promises';
+import { existsSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -13,8 +14,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Serve static files from the Vite build in production
-const DIST_DIR = path.join(__dirname, 'dist');
+// Serve static files from the Vite build
+// In dev: __dirname is project root, dist is at dist/
+// In prod: __dirname is dist-server/, dist is at ../dist
+const DEV_DIST = path.join(__dirname, 'dist');
+const PROD_DIST = path.join(__dirname, '..', 'dist');
+const DIST_DIR = existsSync(DEV_DIST) ? DEV_DIST : PROD_DIST;
 app.use(express.static(DIST_DIR));
 
 // Serialize writes to prevent race conditions
