@@ -1,0 +1,45 @@
+{
+  "name": "wattly",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"tsx watch server.ts\" \"nodemon --watch src --watch vite.config.ts --ext ts,tsx,js,jsx,css,html --signal SIGKILL --exec vite --strictPort\"",
+    "server": "tsx server.ts",
+    "build:client": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "rm -rf dist dist-server && npm run build:client && npm run build:server",
+    "start": "node dist-server/server.js",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "buffer": "^6.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "iconv-lite": "^0.7.3",
+    "lucide-react": "^1.77.0",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^19.3.1",
+    "react-datepicker": "^9.1.0",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.0",
+    "tailwindcss": "^4.3.5",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.0.7",
+    "nodemon": "^3.1.14",
+    "oxlint": "^1.90.0",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6"
+  }
+}
