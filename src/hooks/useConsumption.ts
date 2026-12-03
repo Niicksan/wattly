@@ -68,6 +68,7 @@ export function useConsumption() {
     entries,
     isLoading,
     isSaving,
+    setEntries,
     addEntries,
     updateEntry,
     deleteEntry,

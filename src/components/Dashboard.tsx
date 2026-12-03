@@ -13,7 +13,7 @@ import type { ConsumptionEntry, SimpleInvoice } from '../types';
 import { Plus, Upload, Trash2, FileText, Edit2, X, Download, Upload as UploadIcon, Loader2, AlertTriangle } from 'lucide-react';
 
 export function Dashboard() {
-  const { entries, isLoading, isSaving, addEntries, updateEntry, deleteEntry, clearAll } = useConsumption();
+  const { entries, isLoading, isSaving, setEntries, addEntries, updateEntry, deleteEntry, clearAll } = useConsumption();
   const { parse, isParsing, error } = usePdfParser();
   const [pendingEntry, setPendingEntry] = useState<ConsumptionEntry | null>(null);
   const [invoice, setInvoice] = useState<SimpleInvoice | null>(null);
@@ -192,14 +192,14 @@ export function Dashboard() {
     if (file) {
       importFromJson(file)
         .then((data) => {
-          // Merge or replace - here we replace
-          clearAll();
-          // Add imported entries
-          data.forEach((entry) => addEntries([entry]));
+          // Optimistically replace with imported data to preserve order
+          setEntries(data);
+          // Replace all entries on server in one call
+          addEntries(data);
         })
         .catch((err) => console.error('Import failed:', err));
     }
-  }, [clearAll, addEntries]);
+  }, [setEntries, addEntries]);
 
   const handleImportClick = useCallback(() => {
     fileInputRef.current?.click();
