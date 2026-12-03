@@ -218,6 +218,14 @@ export function Dashboard() {
       <Header />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Hidden file input for import - always available */}
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".json"
+          onChange={handleImport}
+          className="hidden"
+        />
         {/* Data Storage Info */}
         {entries.length > 0 && (
           <div className="mb-6 flex items-center justify-between">
@@ -276,13 +284,6 @@ export function Dashboard() {
                     <UploadIcon className="w-4 h-4" />
                     Import
                   </button>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept=".json"
-                    onChange={handleImport}
-                    className="hidden"
-                  />
                   <button
                     onClick={clearAll}
                     className="px-3 py-2 text-sm font-medium text-red-600 hover:text-red-700 flex items-center gap-1"
@@ -356,6 +357,13 @@ export function Dashboard() {
               >
                 <FileText className="w-4 h-4" />
                 Add Manually
+              </button>
+              <button
+                onClick={handleImportClick}
+                className="px-6 py-3 bg-white border-2 border-slate-300 text-slate-700 font-medium rounded-lg hover:border-primary hover:text-primary transition-colors flex items-center gap-2"
+              >
+                <UploadIcon className="w-4 h-4" />
+                Import Data
               </button>
             </div>
           </div>
