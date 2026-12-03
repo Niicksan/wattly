@@ -113,7 +113,7 @@ app.delete('/api/entries', async (_req, res) => {
 });
 
 // Catch-all: serve index.html for all non-API routes (SPA routing)
-app.get('*', (_req, res) => {
+app.get('(.*)', (_req, res) => {
   res.sendFile(path.join(DIST_DIR, 'index.html'));
 });
 
