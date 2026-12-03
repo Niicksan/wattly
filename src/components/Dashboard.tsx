@@ -260,14 +260,20 @@ export function Dashboard() {
             </div>
 
             {/* Charts */}
-            <div className="mb-8">
-              <MonthlyChart entries={entries} />
+            <div className="mb-8 overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
+              <div className="min-w-[600px]">
+                <MonthlyChart entries={entries} />
+              </div>
             </div>
-            <div className="mb-8">
-              <TrendChart entries={entries} />
+            <div className="mb-8 overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
+              <div className="min-w-[600px]">
+                <TrendChart entries={entries} />
+              </div>
             </div>
-            <div className="mb-8">
-              <CostChart entries={entries} />
+            <div className="mb-8 overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
+              <div className="min-w-[600px]">
+                <CostChart entries={entries} />
+              </div>
             </div>
 
             {/* Data Table */}
@@ -293,14 +299,14 @@ export function Dashboard() {
                   </button>
                 </div>
               </div>
-              <div className="overflow-x-auto">
-                <table className="w-full">
+              <div className="overflow-x-auto -mx-4 sm:mx-0">
+                <table className="w-full min-w-[600px]">
                   <thead>
                     <tr className="border-b border-slate-200">
                       <th className="text-left py-3 px-4 text-sm font-medium text-slate-600">Month</th>
                       <th className="text-right py-3 px-4 text-sm font-medium text-slate-600">kWh</th>
                       <th className="text-right py-3 px-4 text-sm font-medium text-slate-600">Cost</th>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-slate-600">Source</th>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-slate-600 hidden sm:table-cell">Source</th>
                       <th className="text-center py-3 px-4 text-sm font-medium text-slate-600">Actions</th>
                     </tr>
                   </thead>
@@ -310,7 +316,7 @@ export function Dashboard() {
                         <td className="py-3 px-4 text-sm font-medium text-slate-900">{entry.month}</td>
                         <td className="py-3 px-4 text-sm text-right text-slate-700">{entry.consumptionKwh.toLocaleString()} kWh</td>
                         <td className="py-3 px-4 text-sm text-right text-slate-700">{entry.amountDue ? `${entry.amountDue.toFixed(2)} ${entry.currency || ''}` : '—'}</td>
-                        <td className="py-3 px-4 text-sm text-right text-slate-500">{entry.sourceFile || '—'}</td>
+                        <td className="py-3 px-4 text-sm text-right text-slate-500 hidden sm:table-cell">{entry.sourceFile || '—'}</td>
                         <td className="py-3 px-4 text-center">
                           <div className="flex justify-center gap-2">
                             <button onClick={() => startEdit(entry)} className="p-1 text-slate-400 hover:text-primary transition-colors">
